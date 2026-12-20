@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>サポート | 手もと</title>
+  <link rel="icon" href="temoto.png">
+  <link rel="stylesheet" href="temoto.css">
+</head>
+<body>
+  
+  <header>
+    <a href="temoto_support.html" class="brand"><img alt="" width="42" height="42" src="temoto.png">手もと</a>
+    <nav aria-label="メインメニュー">
+      <a href="temoto_support.html" aria-current="page">サポート</a>
+      <a href="temoto_privacy.html">プライバシー</a>
+      <a href="temoto_support.html#contact">お問い合わせ</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="connect">
+      <p class="kicker">iPhone・iPadで使う「手もと」</p>
+      <h1 id="connect">近くのMacにつなぐ</h1>
+      <p>iPhoneまたはiPadと、操作したいMacを自宅の同じWi-Fiにつなぎます。手もと用のアカウントや、Macへの追加アプリは不要です。</p>
+      <div class="quick"><a href="#steps">接続の手順</a><a href="#outside">外出先で使う</a></div>
+    </section>
+    <div class="rail" id="steps">
+      <section class="box">
+        <p class="kicker">01　Macで準備</p>
+        <h2>画面共有をオンにする</h2>
+        <ol>
+          <li>「システム設定」→「一般」→「共有」を開きます。</li>
+          <li>「画面共有」をオンにします。横の情報ボタンを押し、接続を許可するユーザを自分のアカウントに絞ります。</li>
+          <li>Macがスリープしないよう、最初は画面の前で試します。</li>
+        </ol>
+        <p><a href="https://support.apple.com/ja-jp/guide/mac-help/mh11848/mac/1000">Appleの画面共有の手順</a></p>
+      </section>
+      <section class="box">
+        <p class="kicker">02　iPhone・iPadから操作</p>
+        <h2>近くのMacを選ぶ</h2>
+        <ol>
+          <li>初回画面で「近くのMacを探す」を押し、ローカルネットワークへのアクセスを許可します。</li>
+          <li>表示された名前を見て、自分のMacを選びます。</li>
+          <li>Macのログイン用ユーザ名とパスワードを認証画面に入力します。保存するかは選べます。</li>
+        </ol>
+        <p>表示されないときは「アドレスで接続」からMacのホスト名かIPアドレスだけを入力できます。</p>
+      </section>
+    </div>
+    <section class="box intro" aria-labelledby="try">
+      <h2 id="try">つながったら、ひと言入力</h2>
+      <p>Macで空のメモを開き、入力欄を選びます。手もとの画面下で「入力」を押します。</p>
+      <div class="actions" aria-label="画面下のボタンの並び">
+        <span>つかむ</span><span>精密</span><strong>入力</strong><span>キー</span><span>操作</span>
+      </div>
+      <ol>
+        <li>初めて音声を使うときは、マイクと音声認識を許可します。「話して入力」が出たらタップします。</li>
+        <li>「聞き取り中」になったら「今日はいい天気」と話して、「聞き取り終了」を押します。文章をタップするとキーボードで直せます。</li>
+        <li>入力先と文章を確認し、「Macに入力」を押します。Macに表示された文を確認します。</li>
+      </ol>
+      <p><strong>「Returnで送信」は別の操作です。</strong> メッセージの送信やコマンドの実行になる場合があります。文字を入れるだけなら「完了」で終わります。</p>
+    </section>
+    <section id="outside" class="box outside">
+      <h2>外出先で使うには？</h2>
+        <p>自宅での接続を一度試してから、VPNなど安全な経路を用意します。Tailscaleを使う場合の手順は次のとおりです。</p>
+        <ol>
+          <li>MacとiPhoneの両方にTailscaleを入れ、同じTailscaleネットワークに参加します。</li>
+          <li>両方の接続をオンにし、MacのTailscale用IPアドレスを確認します。</li>
+          <li>手もとの初回画面で「外出先から接続」を選び、「MacのTailscale IP」に入力します。この方法にAPIトークンは不要です。</li>
+        </ol>
+        <p>出かける前に、iPhoneのモバイル通信でも試しておきます。接続方式によっては画面や入力が暗号化されません。<strong>VNCのポートをインターネットに直接公開しないでください。</strong></p>
+        <p><a href="https://tailscale.com/docs/how-to/quickstart">Tailscaleの初期設定</a>　<a href="https://support.apple.com/ja-jp/guide/remote-desktop/apde0dd523e/mac">AppleのVNC利用上の注意</a></p>
+    </section>
+    <section class="box faq" id="help">
+      <h2>困ったときは</h2>
+      <details>
+        <summary>Macが出てこない、接続できない</summary>
+        <ol>
+          <li>Macが起きていて、「画面共有」がオンか確かめます。「リモートマネージメント」が有効な会社のMacは管理者に確認します。</li>
+          <li>iPhoneの「設定」→「プライバシーとセキュリティ」→「ローカルネットワーク」で「手もと」を許可します。ゲスト用Wi-Fiでは機器同士の接続が制限される場合があります。</li>
+          <li>Macで利用を許可したアカウントの名前とパスワードを確認します。Apple Accountのパスワードは入力しません。</li>
+        </ol>
+        <p><a href="https://support.apple.com/ja-jp/guide/mac-help/mh14070/27/mac/27">Appleの接続トラブルの確認方法</a></p>
+      </details>
+      <details>
+        <summary>クリックやスクロールの方法を知りたい</summary>
+        <p>トラックパッドでは、1本指でポインタを動かし、タップでクリックします。2本指でタップすると右クリック、2本指を滑らせるとスクロールです。</p>
+        <p>細かく合わせるときは「精密」、ドラッグするときは「つかむ」を使います。ドラッグの終わりに「離す」を押します。</p>
+      </details>
+      <details>
+        <summary>複数の画面を1画面に戻したい</summary>
+        <p>接続中に「操作」→「画面」から1画面の表示を選びます。切り替わるまでタップを待ち、表示とポインタの位置を確かめてから操作を続けます。利用できる項目は接続先で変わります。</p>
+      </details>
+      <details>
+        <summary>音声を使わずに入力したい、マイクが使えない</summary>
+        <p>「入力」から「手入力」を押すとキーボードを使えます。音声で書くには端末内の日本語音声認識と、マイク・音声認識の許可が必要です。Macの音を聴く設定や高パフォーマンスモードは不要です。</p>
+      </details>
+      <details>
+        <summary>パッドの大きさや速度を変えたい</summary>
+        <p>「操作」から「パッド」を開き、「広げる」で操作面を大きくできます。ポインタの速さは「操作」→「速度」で調整します。速度を試すときは「精密」をオフにします。</p>
+      </details>
+      <details>
+        <summary>どこに文字が入るか、送れたか分からない</summary>
+        <p>文字はMacで選んでいる欄に入ります。アプリの切り替えや再接続の直後は、もう一度送り先を選び直してください。「Macに入力」の後はMacの画面を確認し、二重入力に注意します。</p>
+      </details>
+      <details>
+        <summary>接続を切りたい、保存した情報を消したい</summary>
+        <p>接続中は「操作」から「切断」を選び、確認します。切断しても保存済みの接続先は残ります。</p>
+        <p>「設定」→「プライバシーとバックアップ」で端末内データを消去できます。すべての消去を確定すると、保存済みの接続先、認証情報、設定、自動バックアップなどは復元できません。プレビューだけの削除も選べます。</p>
+        <p>書き出したファイル、端末のバックアップ、OSの「パスワード」に保存した項目、旧版で同期したSSH鍵、Macに渡した内容は別途確認してください。</p>
+      </details>
+    </section>
+    <section class="box contact" id="contact">
+      <h2>お問い合わせ</h2>
+      <p>機種、OSとアプリのバージョン、どの操作で困ったかをお知らせください。</p>
+      <p><strong>パスワード、秘密鍵、認証トークン、接続先のアドレス、私的な画面の画像は送らないでください。</strong></p>
+      <address><span>運営　minimalist-lab</span><a href="mailto:through-57-longer@icloud.com?subject=%E6%89%8B%E3%82%82%E3%81%A8%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">through-57-longer@icloud.com</a></address>
+    </section>
+  </main>
+  <footer>
+    <span>手もと　iPhone・iPad向けリモートデスクトップ</span>
+    <a href="temoto_privacy.html">プライバシーポリシー</a>
+  </footer>
+</body>
+</html>
