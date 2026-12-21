@@ -11,7 +11,7 @@
   <link rel="icon" href="temoto.png">
   <link rel="stylesheet" href="temoto.css">
 </head>
-<body>
+<body id="ja">
   
   <header>
     <a href="temoto_support.html" class="brand"><img alt="" width="42" height="42" src="temoto.png">手もと</a>
@@ -19,6 +19,7 @@
       <a href="temoto_support.html">サポート</a>
       <a href="temoto_privacy.html" aria-current="page">プライバシー</a>
       <a href="temoto_support.html#contact">お問い合わせ</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
     </nav>
   </header>
   <main id="main">
@@ -66,10 +67,74 @@
         <address><span>運営　minimalist-lab</span><a href="mailto:through-57-longer@icloud.com?subject=%E6%89%8B%E3%82%82%E3%81%A8%E3%80%80%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">through-57-longer@icloud.com</a></address>
       </section>
     </article>
-  </main>
   <footer>
     <span>手もと　iPhone・iPad向けリモートデスクトップ</span>
     <a href="temoto_support.html">サポートに戻る</a>
+    <a href="#en" lang="en" hreflang="en">English</a>
   </footer>
+    <div id="en" lang="en" tabindex="-1">
+      <header>
+        <a class="brand" href="temoto_support.html#en"><img alt="" width="42" height="42" src="temoto.png">Temoto</a>
+        <nav aria-label="English menu">
+          <a href="temoto_support.html#en">Support</a>
+          <a href="temoto_privacy.html#en" aria-current="page">Privacy</a>
+          <a href="#contact-en">Contact</a>
+          <a href="#ja" lang="ja" hreflang="ja">日本語</a>
+        </nav>
+      </header>
+      <article class="page" aria-labelledby="policy-en">
+        <p class="kicker">Temoto for iPhone and iPad</p>
+        <h1 id="policy-en">Privacy Policy</h1>
+        <p>Policy last updated <time datetime="2026-12-20">December 20, 2026</time></p>
+        <section>
+          <h2>What Temoto handles</h2>
+          <p>Temoto lets you remotely control computers you’re authorized to use. It connects to the computer you choose, either directly or through a relay you configure. The connection does not pass through the developer’s servers. The developer does not collect screen contents or what you type. Temoto contains no ads, behavioral tracking, or custom usage analytics.</p>
+        </section>
+        <section>
+          <h2>Connections and controls</h2>
+          <p>Temoto exchanges authentication information, screen contents, pointer movements, keystrokes, and text with the remote computer. When connecting, it sends the display name of the connecting device. With RDP, for example when connecting to Windows, it also sends a number identifying your keyboard layout.</p>
+          <p>Depending on your settings and actions, Temoto can also play remote audio, share the clipboard, and transfer files. A file transfer may include the file’s name, size, creation date, and modification date along with its contents. The remote computer’s settings determine what it saves or records. Some connection methods may leave screen contents and input unencrypted. Use a trusted network or VPN.</p>
+        </section>
+        <section>
+          <h2>Microphone and speech recognition</h2>
+          <p>When you start dictation with <strong>Input</strong>, Temoto uses the microphone to transcribe speech on your device. Dictation uses English or Japanese, depending on the app language. Temoto does not save audio recordings or send microphone audio to the remote computer or the developer. It sends the text in your draft to the remote computer when you tap the button to enter it. If you use a keyboard on your device, also check that keyboard’s settings.</p>
+        </section>
+        <section>
+          <h2>Storage and protection on your device</h2>
+          <p>Temoto stores computer names, addresses, usernames, settings, and trusted server details on your device. Saving screen previews and automatic clipboard sharing are off by default. The device keychain stores passwords you choose to save, SSH private keys, and credentials for integrations. App lock and verification for Mac login use your device’s authentication system. Temoto does not receive face or fingerprint data.</p>
+        </section>
+        <section>
+          <h2>Nearby devices and external services</h2>
+          <p>Temoto uses Local Network access to find and connect to computers. If you set up the Tailscale device list, Temoto sends the credentials and network name needed to retrieve the list to the Tailscale API. Tailscale and external websites have their own privacy policies.</p>
+          <p><a href="https://tailscale.com/legal/privacy-policy">Tailscale Privacy Policy</a></p>
+        </section>
+        <section>
+          <h2>Retention and deletion</h2>
+          <p>Saved connections and settings remain until you change or delete them. Temoto keeps up to ten automatic backups of connections and settings on this device. These backups exclude passwords. Deleting a computer from your list may leave its information in earlier backups.</p>
+          <p>In <strong>Settings → Privacy &amp; Backup</strong>, you can remove previews or erase local data, including saved credentials and automatic backups. Manage exported files, device backups, keys synced by older versions, and information already sent to the remote computer separately.</p>
+        </section>
+        <section>
+          <h2>Permissions</h2>
+          <p>You can change microphone, speech recognition, and local network permissions in your device’s Settings. For questions about your information, use the contact details below.</p>
+        </section>
+        <section>
+          <h2>Support website and email</h2>
+          <p>This site uses no analytics or advertising scripts. It is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security purposes. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">About GitHub Pages</a> and the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+          <p>If you contact us by email, we use the address and message you provide to respond, investigate the issue, and manage the support record. We delete this information once we no longer need it to handle your request or meet legal retention requirements.</p>
+        </section>
+        <section class="contact" id="contact-en">
+          <h2>Contact the operator</h2>
+          <p>For questions about your information or to request access, correction, or deletion, please email us. <strong>Do not include passwords, private keys, authentication tokens, or other secrets.</strong></p>
+          <address><span>Operator · minimalist-lab</span><a href="mailto:through-57-longer@icloud.com?subject=Temoto%20privacy">through-57-longer@icloud.com</a></address>
+        </section>
+      </article>
+      <footer>
+        <span>Temoto · Remote Desktop for iPhone and iPad</span>
+        <a href="temoto_support.html#en">Back to Support</a>
+        <a href="#en">Back to top</a>
+        <a href="#ja" lang="ja" hreflang="ja">日本語</a>
+      </footer>
+    </div>
+  </main>
 </body>
 </html>

@@ -11,7 +11,7 @@
   <link rel="icon" href="temoto.png">
   <link rel="stylesheet" href="temoto.css">
 </head>
-<body>
+<body id="ja">
   
   <header>
     <a href="temoto_support.html" class="brand"><img alt="" width="42" height="42" src="temoto.png">手もと</a>
@@ -19,6 +19,7 @@
       <a href="temoto_support.html" aria-current="page">サポート</a>
       <a href="temoto_privacy.html">プライバシー</a>
       <a href="temoto_support.html#contact">お問い合わせ</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
     </nav>
   </header>
   <main id="main">
@@ -119,10 +120,131 @@
       <p><strong>パスワード、秘密鍵、認証トークン、接続先のアドレス、私的な画面の画像は送らないでください。</strong></p>
       <address><span>運営　minimalist-lab</span><a href="mailto:through-57-longer@icloud.com?subject=%E6%89%8B%E3%82%82%E3%81%A8%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">through-57-longer@icloud.com</a></address>
     </section>
-  </main>
   <footer>
     <span>手もと　iPhone・iPad向けリモートデスクトップ</span>
     <a href="temoto_privacy.html">プライバシーポリシー</a>
+    <a href="#en" lang="en" hreflang="en">English</a>
   </footer>
+    <div id="en" lang="en" tabindex="-1">
+      <header>
+        <a class="brand" href="temoto_support.html#en"><img alt="" width="42" height="42" src="temoto.png">Temoto</a>
+        <nav aria-label="English menu">
+          <a href="temoto_support.html#en" aria-current="page">Support</a>
+          <a href="temoto_privacy.html#en">Privacy</a>
+          <a href="#contact-en">Contact</a>
+          <a href="#ja" lang="ja" hreflang="ja">日本語</a>
+        </nav>
+      </header>
+      <section class="hero" aria-labelledby="connect-en">
+        <p class="kicker">Temoto for iPhone and iPad</p>
+        <h1 id="connect-en">Connect to your Mac</h1>
+        <p>Start with your iPhone or iPad and your Mac on the same trusted Wi-Fi network. Temoto uses the Screen Sharing feature built into macOS. You don’t need a Temoto account or a separate Mac app.</p>
+        <div class="quick"><a href="#steps-en">Set up Screen Sharing</a><a href="#outside-en">Connect away from home</a></div>
+      </section>
+      <div class="rail" id="steps-en">
+        <section class="box">
+          <p class="kicker">01 · On your Mac</p>
+          <h2>Turn on Screen Sharing</h2>
+          <ol>
+            <li>Open System Settings → General → Sharing.</li>
+            <li>Turn on Screen Sharing. Click the info button next to it and limit access to the account you plan to use.</li>
+            <li>Keep your Mac awake and stay nearby while you try the first connection.</li>
+          </ol>
+          <p><a href="https://support.apple.com/guide/mac-help/mh11848/mac">Apple’s Screen Sharing guide</a></p>
+        </section>
+        <section class="box">
+          <p class="kicker">02 · On your iPhone or iPad</p>
+          <h2>Choose your Mac</h2>
+          <ol>
+            <li>Open Temoto and tap <strong>Find Nearby Macs</strong>. Allow Local Network access when prompted.</li>
+            <li>Check the computer name and select your Mac.</li>
+            <li>Enter the username and password you use to log in to that Mac. You can choose whether to save your password.</li>
+          </ol>
+          <p>If your Mac isn’t listed, tap <strong>Connect by Address</strong> and enter its hostname or IP address. Keep passwords out of the address field.</p>
+        </section>
+      </div>
+      <section class="box intro" aria-labelledby="try-en">
+        <h2 id="try-en">Try dictating a note</h2>
+        <p>Open a blank note on your Mac and click where the text should go. On your iPhone or iPad, tap the green <strong>Input</strong> button between Fine and Keys.</p>
+        <ol>
+          <li>Allow microphone and speech recognition access. If you see <strong>Dictate</strong>, tap it.</li>
+          <li>When you see Listening, say “Pick up coffee on the way home.” Tap <strong>Stop</strong>. Tap the text to edit it.</li>
+          <li>Check the selected field and the text. Tap <strong>Enter on Mac</strong>, then check the text on your Mac.</li>
+        </ol>
+        <p><strong>Send Return is a separate action.</strong> It can send a message or run a command. If you only want to enter the words, tap Done.</p>
+      </section>
+      <section id="outside-en" class="box outside">
+        <h2>Connect away from home</h2>
+        <p>Try a local connection first. Then set up a protected route such as a VPN. Here’s one way to use Tailscale.</p>
+        <ol>
+          <li>Install Tailscale on both devices and join the same Tailscale network.</li>
+          <li>Connect both devices and copy your Mac’s Tailscale IP address.</li>
+          <li>In Temoto, tap <strong>Connect Away from Home</strong> and enter the address in the Mac’s Tailscale IP field. You don’t need an API token for this.</li>
+        </ol>
+        <p>Test over cellular before leaving home. Some connections can carry unencrypted screen contents or keystrokes. <strong>Keep VNC ports off the public internet.</strong></p>
+        <p><a href="https://tailscale.com/docs/how-to/quickstart">Tailscale quickstart</a> · <a href="https://support.apple.com/guide/remote-desktop/apde0dd523e/mac">Apple’s VNC security guidance</a></p>
+      </section>
+      <section class="box faq" id="help-en">
+        <h2>Troubleshooting</h2>
+        <details>
+          <summary>My Mac doesn’t appear or won’t connect</summary>
+          <ol>
+            <li>Make sure your Mac is awake and Screen Sharing is on. If Remote Management is enabled on a work Mac, check with your administrator.</li>
+            <li>On your iPhone or iPad, allow Temoto in Settings → Privacy &amp; Security → Local Network. Guest Wi-Fi can block connections between devices.</li>
+            <li>Use the login details of an account allowed to share this Mac. Your Apple Account password isn’t needed.</li>
+          </ol>
+          <p><a href="https://support.apple.com/guide/mac-help/mh14070/mac">Troubleshoot Mac screen sharing</a></p>
+        </details>
+        <details>
+          <summary>My Mac locked again. How do I use my password?</summary>
+          <p>On a Mac connection using your own account, bring up the Mac’s password field. Tap <strong>Controls → Log In</strong> if the prompt doesn’t appear or you closed it. Check the address and make sure the screen shows your own locked Mac, with the password field selected. Tap <strong>Verify &amp; Log In</strong> to authenticate on this device and send your connection password and Return.</p>
+          <p>You can try again during the same session. If Temoto can’t confirm the lock screen, cancel, check the Mac’s screen, and try again. Keep passwords out of dictation and drafts.</p>
+        </details>
+        <details>
+          <summary>How do I click, scroll, or drag?</summary>
+          <p>Slide one finger across the trackpad to move the pointer. Tap to click, tap with two fingers to right-click, and slide two fingers to scroll.</p>
+          <p>Use <strong>Fine</strong> for small movements. To drag, point at an item, tap <strong>Grab</strong>, move it, then tap <strong>Release</strong>.</p>
+        </details>
+        <details>
+          <summary>How do I return to one display?</summary>
+          <p>Open Controls → Display and select a single display. Wait for the picture to change and check the pointer position before continuing. Your choices depend on the Mac.</p>
+        </details>
+        <details>
+          <summary>Can I type instead of speaking?</summary>
+          <p>Choose Input → Type to use the keyboard. Dictation requires on-device speech recognition for the app’s language and permission to use the microphone and speech recognition. Standard quality works. You can leave Mac audio off.</p>
+        </details>
+        <details>
+          <summary>How do I change trackpad size and pointer speed?</summary>
+          <p>Tap Controls → Pad, then Expand. For pointer speed, tap Controls → Speed. Turn off Fine while testing your normal speed.</p>
+        </details>
+        <details>
+          <summary>Where did my text go?</summary>
+          <p>Temoto enters text in the field selected on the Mac. Select it again after switching apps or reconnecting. Look at the Mac screen before entering anything a second time.</p>
+        </details>
+        <details>
+          <summary>How do I restore a purchase?</summary>
+          <p>If the trial and purchase screen is available, sign in with the Apple Account you used for the purchase. Open Settings → Trial &amp; Purchase and tap Restore Purchases. Restoring a trial keeps its original end date.</p>
+        </details>
+        <details>
+          <summary>How do I disconnect or delete my information?</summary>
+          <p>Tap Controls → End and confirm. This leaves saved computers in your list.</p>
+          <p>In Settings → Privacy &amp; Backup you can delete previews or erase local data. Erasing removes saved connections, credentials, settings, and automatic backups from the device. This can’t be undone.</p>
+          <p>Manage exported files, device backups, items in Passwords, older synced SSH keys, and any data sent to your Mac separately.</p>
+        </details>
+      </section>
+      <section class="box contact" id="contact-en">
+        <h2>Contact support</h2>
+        <p>Include your device model, OS and app versions, and the steps that led to the issue.</p>
+        <p><strong>Leave out passwords, private keys, tokens, connection addresses, and screenshots containing personal information.</strong></p>
+        <address><span>Operator · minimalist-lab</span><a href="mailto:through-57-longer@icloud.com?subject=Temoto%20support">through-57-longer@icloud.com</a></address>
+      </section>
+      <footer>
+        <span>Temoto · Remote Desktop for iPhone and iPad</span>
+        <a href="temoto_privacy.html#en">Privacy Policy</a>
+        <a href="#en">Back to top</a>
+        <a href="#ja" lang="ja" hreflang="ja">日本語</a>
+      </footer>
+    </div>
+  </main>
 </body>
 </html>
