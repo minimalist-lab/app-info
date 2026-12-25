@@ -6,13 +6,23 @@
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>サポート | 手もと</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'sha256-8f764QxCPtpfdYo8bZwViJBKPbQ4HyLWduSKdk6SimE='; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>サポート | 手もと · Temoto Support</title>
   <link rel="icon" href="temoto.png">
   <link rel="stylesheet" href="temoto.css">
+  <style>
+@supports selector(body:has(:target)){
+  body:not(:has(#en:target, #en :target)) #en,
+  body:has(#en:target, #en :target) > header,
+  body:has(#en:target, #en :target) main > :not(#en){display:none}
+}
+main > footer,#en > header,#en > footer{width:100%}
+@media(max-width:359px){nav{width:100%;justify-content:space-between;gap:4px 6px;font-size:.81rem}}
+.actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:360px){.actions{font-size:.8rem}.quick a{padding-inline:6px}}
+</style>
 </head>
-<body id="ja">
-  
+<body id="ja" tabindex="-1">
   <header>
     <a href="temoto_support.html" class="brand"><img alt="" width="42" height="42" src="temoto.png">手もと</a>
     <nav aria-label="メインメニュー">
@@ -27,7 +37,7 @@
       <p class="kicker">iPhone・iPadで使う「手もと」</p>
       <h1 id="connect">近くのMacにつなぐ</h1>
       <p>iPhoneまたはiPadと、操作したいMacを自宅の同じWi-Fiにつなぎます。手もと用のアカウントや、Macへの追加アプリは不要です。</p>
-      <div class="quick"><a href="#steps">接続の手順</a><a href="#outside">外出先で使う</a></div>
+      <div class="quick"><a href="#steps">接続の手順</a><a href="#outside">外出先で使う</a><a href="#help">購入とよくある質問</a></div>
     </section>
     <div class="rail" id="steps">
       <section class="box">
@@ -46,16 +56,19 @@
         <ol>
           <li>初回画面で「近くのMacを探す」を押し、ローカルネットワークへのアクセスを許可します。</li>
           <li>表示された名前を見て、自分のMacを選びます。</li>
+          <li>無料体験の案内が出たら、期間と完全版の価格を確認します。体験を始めるには、画面の案内に従ってAppleの確認を完了します。</li>
           <li>Macのログイン用ユーザ名とパスワードを認証画面に入力します。保存するかは選べます。</li>
         </ol>
-        <p>表示されないときは「アドレスで接続」からMacのホスト名かIPアドレスだけを入力できます。</p>
+        <p>表示されないときは「アドレスで接続」からMacのホスト名かIPアドレスを入力できます。パスワードはアドレス欄に入れないでください。</p>
+        <p>保存先が1つだけ一致すると接続先の名前が出ます。保存したパスワードも使うので、名前を確かめてから接続します。複数のアカウントを登録しているときは一覧で使うアカウントを選べます。</p>
       </section>
     </div>
     <section class="box intro" aria-labelledby="try">
       <h2 id="try">つながったら、ひと言入力</h2>
-      <p>Macで空のメモを開き、入力欄を選びます。手もとの画面下で「入力」を押します。</p>
-      <div class="actions" aria-label="画面下のボタンの並び">
-        <span>つかむ</span><span>精密</span><strong>入力</strong><span>キー</span><span>操作</span>
+      <p>Macで空のメモを開き、入力欄を選びます。手もとの操作バーで<strong>「入力」</strong>を押します。</p>
+      <p>初期状態のボタンは3つです。iPhone Duoの外画面と横向きの内画面では端に縦に並びます。内画面を縦にすると同じ順番で横に並びます。</p>
+      <div class="actions" role="group" aria-label="操作バーのボタンの順番">
+        <span>つかむ</span><strong>入力</strong><span>操作</span>
       </div>
       <ol>
         <li>初めて音声を使うときは、マイクと音声認識を許可します。「話して入力」が出たらタップします。</li>
@@ -70,13 +83,32 @@
         <ol>
           <li>MacとiPhoneの両方にTailscaleを入れ、同じTailscaleネットワークに参加します。</li>
           <li>両方の接続をオンにし、MacのTailscale用IPアドレスを確認します。</li>
-          <li>手もとの初回画面で「外出先から接続」を選び、「MacのTailscale IP」に入力します。この方法にAPIトークンは不要です。</li>
+          <li>初回画面の「外出先から接続」をタップします。接続先を登録済みなら、一覧の稲妻ボタン（クイック接続）を押して地球儀をタップします。</li>
+          <li>「MacのTailscale IP」にアドレスを入力します。APIトークンは不要です。</li>
         </ol>
         <p>出かける前に、iPhoneのモバイル通信でも試しておきます。接続方式によっては画面や入力が暗号化されません。<strong>VNCのポートをインターネットに直接公開しないでください。</strong></p>
         <p><a href="https://tailscale.com/docs/how-to/quickstart">Tailscaleの初期設定</a>　<a href="https://support.apple.com/ja-jp/guide/remote-desktop/apde0dd523e/mac">AppleのVNC利用上の注意</a></p>
     </section>
     <section class="box faq" id="help">
       <h2>困ったときは</h2>
+      <details>
+        <summary>無料体験は自動で課金される？ 購入を復元するには？</summary>
+        <p>いいえ。リモート操作とファイル転送を7日間試せます。無料体験の開始前に完全版の価格が表示され、終了しても自動で課金されません。体験終了後に新しい接続やファイル転送を始めるには、完全版の買い切りが必要です。保存した接続先は引き続き管理できます。</p>
+        <p>無料体験や完全版を復元するには、開始時または購入時と同じApple Accountでサインインし、「設定」→「無料体験と購入」→「購入を復元」を押してください。体験を復元しても終了日は延びません。</p>
+      </details>
+      <details>
+        <summary>Siriで保存したMacを開きたい</summary>
+        <p>「仕事用Mac」という名前で接続先を保存したら、Siriに「手もとで仕事用Macに接続して」と話します。候補が出ないときは端末と「手もと」のロックを解除し、保存した名前を確認してください。パスワードは読み上げず、接続先を確認してからアプリで入力します。</p>
+      </details>
+      <details>
+        <summary>Macとコピーした内容をやり取りしたい</summary>
+        <p>「操作」→「クリップボード」から、iPhoneやiPadの内容を送るときは「この端末から送る」、Macの内容を受け取るときは「この端末にコピー」を選びます。接続方式によって使える機能が異なります。</p>
+        <p>自動共有は初期状態でオフです。オンにすると「手もと」を使用中に新しくコピーした内容が双方向に共有されます。別のアプリから戻ったときは、内容と接続先を確認してから手動で送ってください。</p>
+      </details>
+      <details>
+        <summary>ファイルを開くときにもう一度パスワードを求められる</summary>
+        <p>ファイル転送はMacの「リモートログイン」を使います。画面共有のパスワードは自動で使いません。Macとユーザ名を確かめて入力してください。保存を選べないときは今回の接続中だけ使用します。</p>
+      </details>
       <details>
         <summary>Macが出てこない、接続できない</summary>
         <ol>
@@ -87,9 +119,22 @@
         <p><a href="https://support.apple.com/ja-jp/guide/mac-help/mh14070/27/mac/27">Appleの接続トラブルの確認方法</a></p>
       </details>
       <details>
+        <summary>Macがまたロックされたらどうする？</summary>
+        <p>自分のMacのロック画面でパスワード欄を選びます。手もとに確認画面が出ないときは、「操作」→「ログイン」を押します。</p>
+        <p>接続先と入力欄を確認し、「本人確認してログイン」を押します。本人確認の後、接続用のパスワードとReturnがMacに届きます。ロック画面を確認できないときは取り消してください。音声入力や下書きにはパスワードを入れないでください。</p>
+      </details>
+      <details>
         <summary>クリックやスクロールの方法を知りたい</summary>
-        <p>トラックパッドでは、1本指でポインタを動かし、タップでクリックします。2本指でタップすると右クリック、2本指を滑らせるとスクロールです。</p>
-        <p>細かく合わせるときは「精密」、ドラッグするときは「つかむ」を使います。ドラッグの終わりに「離す」を押します。</p>
+        <p>「間接」では、Macの映像の上で1本指を滑らせるとポインタが動きます。タップでクリック、2本指でタップすると右クリック、2本指を滑らせるとスクロールです。</p>
+        <p>短く2回タップするとダブルクリックです。ドラッグするには2回目で少し押さえたまま動かし、置きたい場所で指を離します。途中で指を持ち替えるときは、先に「つかむ」を押し、最後に「離す」を押します。</p>
+      </details>
+      <details>
+        <summary>よく使うキーを操作バーに置きたい</summary>
+        <p>「操作」→「ショートカット」→「バーに固定」で2つまで選び、「完了」を押します。選んでいる間はMacにキーを送りません。外すには同じ画面でキーの横の×を押します。</p>
+      </details>
+      <details>
+        <summary>Macの映像を拡大したい</summary>
+        <p>Macの映像の上で2本指を広げます。「操作」→「画面」→「2倍に拡大」でも拡大できます。元に戻すには「操作」→「画面」→「全体を表示」を選びます。</p>
       </details>
       <details>
         <summary>複数の画面を1画面に戻したい</summary>
@@ -97,11 +142,12 @@
       </details>
       <details>
         <summary>音声を使わずに入力したい、マイクが使えない</summary>
-        <p>「入力」から「手入力」を押すとキーボードを使えます。音声で書くには端末内の日本語音声認識と、マイク・音声認識の許可が必要です。Macの音を聴く設定や高パフォーマンスモードは不要です。</p>
+        <p>「入力」から「手入力」を押すとキーボードを使えます。音声で書くにはアプリの言語に対応した端末内音声認識と、マイク・音声認識の許可が必要です。Macの音を聴く設定や高パフォーマンスモードは不要です。</p>
       </details>
       <details>
         <summary>パッドの大きさや速度を変えたい</summary>
-        <p>「操作」から「パッド」を開き、「広げる」で操作面を大きくできます。ポインタの速さは「操作」→「速度」で調整します。速度を試すときは「精密」をオフにします。</p>
+        <p>パッドは最初は非表示です。「操作」→「パッド」で表示し、「広げる」を押すと大きくできます。</p>
+        <p>「操作」→「ポインタ設定」で、操作方法（間接・直接タッチ）、ポインタの速度、スクロール速度を調整し、「適用」を押します。「精密操作」をオンにすると、今回の接続中だけポインタがゆっくり動きます。</p>
       </details>
       <details>
         <summary>どこに文字が入るか、送れたか分からない</summary>
@@ -139,7 +185,7 @@
         <p class="kicker">Temoto for iPhone and iPad</p>
         <h1 id="connect-en">Connect to your Mac</h1>
         <p>Start with your iPhone or iPad and your Mac on the same trusted Wi-Fi network. Temoto uses the Screen Sharing feature built into macOS. You don’t need a Temoto account or a separate Mac app.</p>
-        <div class="quick"><a href="#steps-en">Set up Screen Sharing</a><a href="#outside-en">Connect away from home</a></div>
+        <div class="quick"><a href="#steps-en">Set up Screen Sharing</a><a href="#outside-en">Connect away from home</a><a href="#help-en">Purchases &amp; FAQ</a></div>
       </section>
       <div class="rail" id="steps-en">
         <section class="box">
@@ -158,14 +204,20 @@
           <ol>
             <li>Open Temoto and tap <strong>Find Nearby Macs</strong>. Allow Local Network access when prompted.</li>
             <li>Check the computer name and select your Mac.</li>
+            <li>If you see the trial offer, check the trial period and the full price. To start the trial, follow Apple’s confirmation steps.</li>
             <li>Enter the username and password you use to log in to that Mac. You can choose whether to save your password.</li>
           </ol>
           <p>If your Mac isn’t listed, tap <strong>Connect by Address</strong> and enter its hostname or IP address. Keep passwords out of the address field.</p>
+          <p>When exactly one saved connection matches, check its name before you connect. Any saved password for that connection will be used. If you have multiple accounts, select the one you need from your list.</p>
         </section>
       </div>
       <section class="box intro" aria-labelledby="try-en">
         <h2 id="try-en">Try dictating a note</h2>
-        <p>Open a blank note on your Mac and click where the text should go. On your iPhone or iPad, tap the green <strong>Input</strong> button between Fine and Keys.</p>
+        <p>Open a blank note on your Mac and click where the text should go. Tap <strong>Input</strong> on the control bar.</p>
+        <p>On iPhone Duo, the bar runs along the side of the outer display or the inner display in landscape. In portrait on the inner display, it runs horizontally. The default buttons appear in this order.</p>
+        <div class="actions" role="group" aria-label="Default control bar">
+          <span>Grab</span><strong>Input</strong><span>Controls</span>
+        </div>
         <ol>
           <li>Allow microphone and speech recognition access. If you see <strong>Dictate</strong>, tap it.</li>
           <li>When you see Listening, say “Pick up coffee on the way home.” Tap <strong>Stop</strong>. Tap the text to edit it.</li>
@@ -179,13 +231,31 @@
         <ol>
           <li>Install Tailscale on both devices and join the same Tailscale network.</li>
           <li>Connect both devices and copy your Mac’s Tailscale IP address.</li>
-          <li>In Temoto, tap <strong>Connect Away from Home</strong> and enter the address in the Mac’s Tailscale IP field. You don’t need an API token for this.</li>
+          <li>On the start screen, tap <strong>Connect Away from Home</strong>. If you already have saved connections, tap the bolt (Quick Connect) in the list, then the globe.</li>
+          <li>Enter the address in the Mac’s Tailscale IP field. You don’t need an API token for this.</li>
         </ol>
         <p>Test over cellular before leaving home. Some connections can carry unencrypted screen contents or keystrokes. <strong>Keep VNC ports off the public internet.</strong></p>
         <p><a href="https://tailscale.com/docs/how-to/quickstart">Tailscale quickstart</a> · <a href="https://support.apple.com/guide/remote-desktop/apde0dd523e/mac">Apple’s VNC security guidance</a></p>
       </section>
       <section class="box faq" id="help-en">
         <h2>Troubleshooting</h2>
+        <details>
+          <summary>Will I be charged when the trial ends?</summary>
+          <p>No. You can try remote control and file transfers for seven days. The full price appears before you start. There’s no automatic charge or renewal. After the trial, a one-time purchase is required to start new remote sessions and file transfers. You can still manage saved connections.</p>
+        </details>
+        <details>
+          <summary>How do I open a saved Mac with Siri?</summary>
+          <p>If you saved a connection as “Studio”, try “Connect to Studio with Temoto.” If Siri can’t find it, unlock your device and Temoto and check the saved name. Keep passwords out of voice requests. Check the destination and enter any required password in the app.</p>
+        </details>
+        <details>
+          <summary>How do I copy between my devices?</summary>
+          <p>Open Controls → Clipboard. Tap Send from This Device to send a copy to the Mac, or Copy to This Device to receive it. Availability depends on your connection.</p>
+          <p>Automatic sharing is off by default. If enabled, it shares new clipboard changes in both directions while Temoto is active. When returning from another app, check the contents and destination before sending manually.</p>
+        </details>
+        <details>
+          <summary>Why do files require another password?</summary>
+          <p>File transfers use Remote Login on the Mac. Temoto doesn’t automatically reuse the Screen Sharing password. Check the Mac and username before signing in. If saving is unavailable, this sign-in is for this session only.</p>
+        </details>
         <details>
           <summary>My Mac doesn’t appear or won’t connect</summary>
           <ol>
@@ -201,9 +271,17 @@
           <p>You can try again during the same session. If Temoto can’t confirm the lock screen, cancel, check the Mac’s screen, and try again. Keep passwords out of dictation and drafts.</p>
         </details>
         <details>
+          <summary>How do I zoom in?</summary>
+          <p>Spread two fingers on the Mac picture, or choose Controls → Display → Zoom to 2×. Choose Controls → Display → Fit to Screen to see the whole picture again.</p>
+        </details>
+        <details>
           <summary>How do I click, scroll, or drag?</summary>
-          <p>Slide one finger across the trackpad to move the pointer. Tap to click, tap with two fingers to right-click, and slide two fingers to scroll.</p>
-          <p>Use <strong>Fine</strong> for small movements. To drag, point at an item, tap <strong>Grab</strong>, move it, then tap <strong>Release</strong>.</p>
+          <p>In Indirect mode, slide one finger on the remote picture to move the pointer. Tap to click, tap with two fingers to right-click, and slide two fingers to scroll.</p>
+          <p>Tap twice quickly to double-click. To drag, briefly hold the second tap, move your finger, then lift to drop. For longer drags, tap <strong>Grab</strong> first, lift and reposition as needed, then tap <strong>Release</strong>.</p>
+        </details>
+        <details>
+          <summary>How do I pin keys to the control bar?</summary>
+          <p>Choose Controls → Shortcuts → Pin Keys. Pick up to two keys and tap Done. Choosing keys sends nothing to your Mac. To remove one, tap the × next to it on the same screen.</p>
         </details>
         <details>
           <summary>How do I return to one display?</summary>
@@ -215,7 +293,8 @@
         </details>
         <details>
           <summary>How do I change trackpad size and pointer speed?</summary>
-          <p>Tap Controls → Pad, then Expand. For pointer speed, tap Controls → Speed. Turn off Fine while testing your normal speed.</p>
+          <p>The pad is hidden by default. Choose Controls → Pad to show it. Tap Expand to make it larger.</p>
+          <p>Open Controls → Pointer Settings to switch between Indirect and Direct Touch or change pointer and scroll speeds. Fine Movement slows the pointer for this session. Tap Apply to use your changes.</p>
         </details>
         <details>
           <summary>Where did my text go?</summary>
@@ -223,11 +302,11 @@
         </details>
         <details>
           <summary>How do I restore a purchase?</summary>
-          <p>If the trial and purchase screen is available, sign in with the Apple Account you used for the purchase. Open Settings → Trial &amp; Purchase and tap Restore Purchases. Restoring a trial keeps its original end date.</p>
+          <p>Use the same Apple Account you used to buy the app’s full version or start the trial. Open Settings → Trial &amp; Purchase and tap Restore Purchases. Restoring a trial keeps its original end date.</p>
         </details>
         <details>
           <summary>How do I disconnect or delete my information?</summary>
-          <p>Tap Controls → End and confirm. This leaves saved computers in your list.</p>
+          <p>Tap Controls → Disconnect and confirm. This leaves saved computers in your list.</p>
           <p>In Settings → Privacy &amp; Backup you can delete previews or erase local data. Erasing removes saved connections, credentials, settings, and automatic backups from the device. This can’t be undone.</p>
           <p>Manage exported files, device backups, items in Passwords, older synced SSH keys, and any data sent to your Mac separately.</p>
         </details>

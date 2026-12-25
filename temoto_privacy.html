@@ -6,13 +6,21 @@
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>プライバシーポリシー | 手もと</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'sha256-KVudP1drSfSfJsLxf+kK6TcB8DgbPOwEjRriOGt8OIk='; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>プライバシーポリシー | 手もと · Temoto Privacy Policy</title>
   <link rel="icon" href="temoto.png">
   <link rel="stylesheet" href="temoto.css">
+  <style>
+@supports selector(body:has(:target)){
+  body:not(:has(#en:target, #en :target)) #en,
+  body:has(#en:target, #en :target) > header,
+  body:has(#en:target, #en :target) main > :not(#en){display:none}
+}
+main > footer,#en > header,#en > footer{width:100%}
+@media(max-width:359px){nav{width:100%;justify-content:space-between;gap:4px 6px;font-size:.81rem}}
+</style>
 </head>
-<body id="ja">
-  
+<body id="ja" tabindex="-1">
   <header>
     <a href="temoto_support.html" class="brand"><img alt="" width="42" height="42" src="temoto.png">手もと</a>
     <nav aria-label="メインメニュー">
@@ -26,7 +34,7 @@
     <article class="page">
       <p class="kicker">手もと　iPhone・iPad版</p>
       <h1>プライバシーポリシー</h1>
-      <p>最終更新日　<time datetime="2026-12-20">2026年12月20日</time></p>
+      <p>最終更新日　<time datetime="2026-12-25">2026年12月25日</time></p>
       <section>
         <h2>「手もと」が扱う情報</h2>
         <p>「手もと」は、あなたが利用を許可されたコンピュータを遠隔操作するアプリです。利用者が選んだ接続先に、直接または設定した中継先を通して接続します。開発者のサーバは経由しません。開発者はアプリ内の画面や入力内容を収集しません。アプリ内に広告や行動追跡、独自の利用状況解析はありません。</p>
@@ -37,10 +45,19 @@
       </section>
       <section>
         <h2>マイクと音声認識</h2>
-        <p>「入力」を押して音声入力が始まるとマイクを使い、日本語をこの端末で文字にします。録音ファイルを保存せず、マイクの音声を接続先や開発者に送りません。入力欄の文章は、あなたが入力ボタンを押したときに接続先へ送ります。端末のキーボードを使う場合は、そのキーボードの設定もご確認ください。</p>
+        <p>「入力」を押して音声入力が始まるとマイクを使い、アプリの言語に応じて日本語または英語をこの端末で文字にします。録音ファイルを保存せず、マイクの音声を接続先や開発者に送りません。入力欄の文章は、あなたが入力ボタンを押したときに接続先へ送ります。端末のキーボードを使う場合は、そのキーボードの設定もご確認ください。</p>
+      </section>
+      <section>
+        <h2>Siriとショートカット</h2>
+        <p>保存した接続先を探すとき、端末とアプリのロックが解除されていれば、接続先の名前とアドレスを候補としてiOSに渡します。候補にはパスワードを含めません。Siriへの呼びかけには<a href="https://www.apple.com/legal/privacy/data/ja/ask-siri-dictation/">AppleのSiriと音声入力の取り扱い</a>が適用されます。</p>
+      </section>
+      <section>
+        <h2>無料体験と購入</h2>
+        <p>7日間の無料体験の開始、完全版の買い切り、購入の復元にはAppleのアプリ内購入を利用します。無料体験が終わっても自動で課金されません。アプリはAppleが発行する取引情報を端末内で検証し、利用できる機能と無料体験の終了日時を判定します。開発者がこの取引情報を独自のサーバに送ることはありません。端末内データの消去では、Appleの購入履歴は消去されません。</p>
       </section>
       <section>
         <h2>端末内の保存と保護</h2>
+        <p>画面共有のパスワードはファイル転送やSSHに自動で流用しません。クリップボードの自動共有をオンにすると、アプリを操作中に新しくコピーした内容を接続先と双方向に共有します。接続先から受け取ったコピーは、この端末内だけで使うよう指定します。他のアプリでコピーしたものを送るには手動で送信します。</p>
         <p>接続先の名前、アドレス、ユーザ名、設定、信頼したサーバの情報を端末に保存します。画面のプレビュー保存とクリップボードの自動共有は初期設定でオフです。保存を選んだパスワード、SSH秘密鍵、連携用の認証情報はこの端末のキーチェーンに保存します。アプリロックは端末の本人確認機能を使い、顔や指紋のデータは取得しません。</p>
       </section>
       <section>
@@ -85,7 +102,7 @@
       <article class="page" aria-labelledby="policy-en">
         <p class="kicker">Temoto for iPhone and iPad</p>
         <h1 id="policy-en">Privacy Policy</h1>
-        <p>Policy last updated <time datetime="2026-12-20">December 20, 2026</time></p>
+        <p>Policy last updated <time datetime="2026-12-25">December 25, 2026</time></p>
         <section>
           <h2>What Temoto handles</h2>
           <p>Temoto lets you remotely control computers you’re authorized to use. It connects to the computer you choose, either directly or through a relay you configure. The connection does not pass through the developer’s servers. The developer does not collect screen contents or what you type. Temoto contains no ads, behavioral tracking, or custom usage analytics.</p>
@@ -100,7 +117,16 @@
           <p>When you start dictation with <strong>Input</strong>, Temoto uses the microphone to transcribe speech on your device. Dictation uses English or Japanese, depending on the app language. Temoto does not save audio recordings or send microphone audio to the remote computer or the developer. It sends the text in your draft to the remote computer when you tap the button to enter it. If you use a keyboard on your device, also check that keyboard’s settings.</p>
         </section>
         <section>
+          <h2>Siri and Shortcuts</h2>
+          <p>When you look up saved connections, Temoto can provide their names and addresses to iOS as suggestions while your device and the app are unlocked. Suggestions exclude passwords. For information about voice requests to Siri, see <a href="https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/">Apple’s Siri, Dictation &amp; Privacy notice</a>.</p>
+        </section>
+        <section>
+          <h2>Free trial and purchases</h2>
+          <p>Apple handles the 7-day trial, the one-time purchase and purchase restoration. The trial ends without automatic renewal or a charge. Temoto verifies Apple transaction information on your device to determine access and the trial end date. Temoto does not send this information to a developer server. Erasing local app data does not erase your Apple purchase history.</p>
+        </section>
+        <section>
           <h2>Storage and protection on your device</h2>
+          <p>Temoto does not automatically reuse Screen Sharing passwords for file transfers or SSH. If you turn on automatic clipboard sharing, new copies can travel in both directions while Temoto is active. Remote copies are marked for use on this device only. Use the manual send action for content you copied in another app.</p>
           <p>Temoto stores computer names, addresses, usernames, settings, and trusted server details on your device. Saving screen previews and automatic clipboard sharing are off by default. The device keychain stores passwords you choose to save, SSH private keys, and credentials for integrations. App lock and verification for Mac login use your device’s authentication system. Temoto does not receive face or fingerprint data.</p>
         </section>
         <section>
