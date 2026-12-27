@@ -37,6 +37,7 @@ main > footer,#en > header,#en > footer{width:100%}
       <p class="kicker">iPhone・iPadで使う「手もと」</p>
       <h1 id="connect">近くのMacにつなぐ</h1>
       <p>iPhoneまたはiPadと、操作したいMacを自宅の同じWi-Fiにつなぎます。手もと用のアカウントや、Macへの追加アプリは不要です。</p>
+      <p><strong>検証版をお使いの方へ</strong>　以下は公開準備中の手もと 1.0 の使い方です。お使いの版によって、操作バーの位置やログイン時の確認方法が異なります。</p>
       <div class="quick"><a href="#steps">接続の手順</a><a href="#outside">外出先で使う</a><a href="#help">購入とよくある質問</a></div>
     </section>
     <div class="rail" id="steps">
@@ -58,6 +59,7 @@ main > footer,#en > header,#en > footer{width:100%}
           <li>表示された名前を見て、自分のMacを選びます。</li>
           <li>無料体験の案内が出たら、期間と完全版の価格を確認します。体験を始めるには、画面の案内に従ってAppleの確認を完了します。</li>
           <li>Macのログイン用ユーザ名とパスワードを認証画面に入力します。保存するかは選べます。</li>
+          <li>「接続先のMacを確認」が出たら、信頼できる環境で自分のMacのアドレスと一致することを確かめてから「信頼して接続」を選びます。分からない場合はキャンセルします。</li>
         </ol>
         <p>表示されないときは「アドレスで接続」からMacのホスト名かIPアドレスを入力できます。パスワードはアドレス欄に入れないでください。</p>
         <p>保存先が1つだけ一致すると接続先の名前が出ます。保存したパスワードも使うので、名前を確かめてから接続します。複数のアカウントを登録しているときは一覧で使うアカウントを選べます。</p>
@@ -66,8 +68,9 @@ main > footer,#en > header,#en > footer{width:100%}
     <section class="box intro" aria-labelledby="try">
       <h2 id="try">つながったら、ひと言入力</h2>
       <p>Macで空のメモを開き、入力欄を選びます。手もとの操作バーで<strong>「入力」</strong>を押します。</p>
-      <p>初期状態のボタンは3つです。iPhone Duoの外画面と横向きの内画面では端に縦に並びます。内画面を縦にすると同じ順番で横に並びます。</p>
-      <div class="actions" role="group" aria-label="操作バーのボタンの順番">
+      <p>開いたiPhone Duoの間接操作では、画面全体をトラックパッドとして使えます。「入力・操作」のバーは好きな辺にドラッグできます。映像を操作して小さくなったら「…」で開きます。「操作」→「Mac全体を表示」で四隅まで見えます。「画面いっぱいに表示」で戻せます。</p>
+      <p>固定バーの初期配置は次のとおりです。</p>
+      <div class="actions" role="group" aria-label="固定バーのボタンの順番">
         <span>つかむ</span><strong>入力</strong><span>操作</span>
       </div>
       <ol>
@@ -81,16 +84,27 @@ main > footer,#en > header,#en > footer{width:100%}
       <h2>外出先で使うには？</h2>
         <p>自宅での接続を一度試してから、VPNなど安全な経路を用意します。Tailscaleを使う場合の手順は次のとおりです。</p>
         <ol>
-          <li>MacとiPhoneの両方にTailscaleを入れ、同じTailscaleネットワークに参加します。</li>
+          <li>Macと、お使いのiPhoneまたはiPadにTailscaleを入れ、同じTailscaleネットワークに参加します。</li>
           <li>両方の接続をオンにし、MacのTailscale用IPアドレスを確認します。</li>
           <li>初回画面の「外出先から接続」をタップします。接続先を登録済みなら、一覧の稲妻ボタン（クイック接続）を押して地球儀をタップします。</li>
           <li>「MacのTailscale IP」にアドレスを入力します。APIトークンは不要です。</li>
         </ol>
         <p>出かける前に、iPhoneのモバイル通信でも試しておきます。接続方式によっては画面や入力が暗号化されません。<strong>VNCのポートをインターネットに直接公開しないでください。</strong></p>
+        <p>Tailscaleの初期設定では同じネットワーク内の端末同士が通信できます。必要に応じ、画面共有は使う端末から自分のMacの画面共有ポート（通常はTCP 5900）だけに絞れます。<a href="https://tailscale.com/docs/features/access-control/grants/grants-explained">許可は合算される</a>ため、ほかの用途を確認してから、広い許可も見直してください。</p>
+        <p>この端末とMacの両方にTailscaleがあれば、この接続に<a href="https://tailscale.com/docs/features/subnet-routers">サブネットルーター</a>は不要です。クラウド上のサーバーも参加している場合は、そこから自宅のMacやNASへの不要なアクセスが許可されていないか確認しましょう。</p>
         <p><a href="https://tailscale.com/docs/how-to/quickstart">Tailscaleの初期設定</a>　<a href="https://support.apple.com/ja-jp/guide/remote-desktop/apde0dd523e/mac">AppleのVNC利用上の注意</a></p>
     </section>
     <section class="box faq" id="help">
       <h2>困ったときは</h2>
+      <details>
+        <summary>Macの鍵が変わった、またはパスワードを送れないときは？</summary>
+        <p>前に信頼した鍵と異なる場合は接続を止めます。接続先と鍵が変わった理由を確認するまで、以前の鍵を消さないでください。仕事のMacの場合は管理者に確認してください。</p>
+        <p>従来のVNCパスワード方式だけでは接続できない場合があります。Macの画面共有設定を確認してください。SSHを利用する場合は接続先までの経路を確認します。キー入力が保護されていても映像は暗号化されない場合があります。</p>
+      </details>
+      <details>
+        <summary>保存すると本人確認が出るのはなぜ？</summary>
+        <p>パスワードの保存には端末のパスコードが必要です。アプリロックをまだ設定していなければ、保存時にオンになります。「設定」→「プライバシーとバックアップ」で本人確認してオフにした場合、その選択は維持されます。Macのロックを解除するたびに必要な本人確認は別です。</p>
+      </details>
       <details>
         <summary>無料体験は自動で課金される？ 購入を復元するには？</summary>
         <p>いいえ。リモート操作とファイル転送を7日間試せます。無料体験の開始前に完全版の価格が表示され、終了しても自動で課金されません。体験終了後に新しい接続やファイル転送を始めるには、完全版の買い切りが必要です。保存した接続先は引き続き管理できます。</p>
@@ -120,13 +134,15 @@ main > footer,#en > header,#en > footer{width:100%}
       </details>
       <details>
         <summary>Macがまたロックされたらどうする？</summary>
-        <p>自分のMacのロック画面でパスワード欄を選びます。手もとに確認画面が出ないときは、「操作」→「ログイン」を押します。</p>
-        <p>接続先と入力欄を確認し、「本人確認してログイン」を押します。本人確認の後、接続用のパスワードとReturnがMacに届きます。ロック画面を確認できないときは取り消してください。音声入力や下書きにはパスワードを入れないでください。</p>
+        <p>自分のMacのロック画面で空のパスワード欄を選びます。手もとに確認画面が出ないときは、「操作」→「ログイン」を押します。</p>
+        <p>接続先と入力欄を確認し、「本人確認してログイン」を押します。本人確認の前後に、同じ位置にパスワード欄の表示が見つかると、手もとは接続用のパスワードとReturnを送ります。画像だけでは実際の入力先までは分かりません。入力先が分からないときはキャンセルしてください。</p>
+        <p>複数画面で確認できなかったときは、<strong>「1画面に戻す」</strong>が表示されれば、再接続せずに主画面へ戻れます。押してもログインは始まりません。表示されないときは「操作」→「画面」で切り替えます。</p>
+        <p>途中で入力が止まった場合、すでに届いた文字は残ることがあります。連打せず、Macのロック画面を確認して、パスワード欄を空にしてからやり直してください。タブや改行を含むパスワードは自動入力できません。Mac本体でログインしてください。音声入力や下書きにはパスワードを入れないでください。</p>
       </details>
       <details>
         <summary>クリックやスクロールの方法を知りたい</summary>
         <p>「間接」では、Macの映像の上で1本指を滑らせるとポインタが動きます。タップでクリック、2本指でタップすると右クリック、2本指を滑らせるとスクロールです。</p>
-        <p>短く2回タップするとダブルクリックです。ドラッグするには2回目で少し押さえたまま動かし、置きたい場所で指を離します。途中で指を持ち替えるときは、先に「つかむ」を押し、最後に「離す」を押します。</p>
+        <p>短く2回タップするとダブルクリックです。ドラッグするには2回目で少し押さえたまま動かし、置きたい場所で指を離します。固定バーで指を持ち替えるときは、先に「つかむ」を押し、最後に「離す」を押します。</p>
       </details>
       <details>
         <summary>よく使うキーを操作バーに置きたい</summary>
@@ -137,8 +153,10 @@ main > footer,#en > header,#en > footer{width:100%}
         <p>Macの映像の上で2本指を広げます。「操作」→「画面」→「2倍に拡大」でも拡大できます。元に戻すには「操作」→「画面」→「全体を表示」を選びます。</p>
       </details>
       <details>
-        <summary>複数の画面を1画面に戻したい</summary>
-        <p>接続中に「操作」→「画面」から1画面の表示を選びます。切り替わるまでタップを待ち、表示とポインタの位置を確かめてから操作を続けます。利用できる項目は接続先で変わります。</p>
+        <summary>画面を切り替えるとMacがロックされるときは？</summary>
+        <p>「操作」→「画面」で、1画面か「すべてのディスプレイ」を選びます。切り替えが終わったら、映像とポインタの位置を確認してください。</p>
+        <p><strong>検証版（ビルド3.4まで）</strong>　切り替え時に自動で再接続し、Macがロックされることがあります。避けたい場合は、接続前に使う画面を選んでください。</p>
+        <p><strong>次の版</strong>　今の接続で切り替えられるか確認します。再接続が必要な場合、「キャンセル」で今の画面を保てます。「再接続して切り替える」を選ぶとMacがロックされることがあります。</p>
       </details>
       <details>
         <summary>音声を使わずに入力したい、マイクが使えない</summary>
@@ -185,6 +203,7 @@ main > footer,#en > header,#en > footer{width:100%}
         <p class="kicker">Temoto for iPhone and iPad</p>
         <h1 id="connect-en">Connect to your Mac</h1>
         <p>Start with your iPhone or iPad and your Mac on the same trusted Wi-Fi network. Temoto uses the Screen Sharing feature built into macOS. You don’t need a Temoto account or a separate Mac app.</p>
+        <p><strong>Using a test build?</strong> This guide covers the upcoming Temoto 1.0. The controls and sign-in checks may differ in your build.</p>
         <div class="quick"><a href="#steps-en">Set up Screen Sharing</a><a href="#outside-en">Connect away from home</a><a href="#help-en">Purchases &amp; FAQ</a></div>
       </section>
       <div class="rail" id="steps-en">
@@ -206,6 +225,7 @@ main > footer,#en > header,#en > footer{width:100%}
             <li>Check the computer name and select your Mac.</li>
             <li>If you see the trial offer, check the trial period and the full price. To start the trial, follow Apple’s confirmation steps.</li>
             <li>Enter the username and password you use to log in to that Mac. You can choose whether to save your password.</li>
+            <li>If you see <strong>Verify Your Mac</strong>, use a trusted network and check the address against your Mac before you trust the connection. Cancel if you’re unsure.</li>
           </ol>
           <p>If your Mac isn’t listed, tap <strong>Connect by Address</strong> and enter its hostname or IP address. Keep passwords out of the address field.</p>
           <p>When exactly one saved connection matches, check its name before you connect. Any saved password for that connection will be used. If you have multiple accounts, select the one you need from your list.</p>
@@ -214,8 +234,9 @@ main > footer,#en > header,#en > footer{width:100%}
       <section class="box intro" aria-labelledby="try-en">
         <h2 id="try-en">Try dictating a note</h2>
         <p>Open a blank note on your Mac and click where the text should go. Tap <strong>Input</strong> on the control bar.</p>
-        <p>On iPhone Duo, the bar runs along the side of the outer display or the inner display in landscape. In portrait on the inner display, it runs horizontally. The default buttons appear in this order.</p>
-        <div class="actions" role="group" aria-label="Default control bar">
+        <p>With iPhone Duo open in Indirect mode, the whole screen works as a trackpad. Drag the Input and Controls bar to any edge. Tap the ellipsis to reopen it after it shrinks. Choose <strong>Controls → Show Entire Desktop</strong> to see every corner. Use <strong>Fill Screen</strong> to go back.</p>
+        <p>The fixed bar starts with these buttons.</p>
+        <div class="actions" role="group" aria-label="Default fixed control bar">
           <span>Grab</span><strong>Input</strong><span>Controls</span>
         </div>
         <ol>
@@ -235,10 +256,21 @@ main > footer,#en > header,#en > footer{width:100%}
           <li>Enter the address in the Mac’s Tailscale IP field. You don’t need an API token for this.</li>
         </ol>
         <p>Test over cellular before leaving home. Some connections can carry unencrypted screen contents or keystrokes. <strong>Keep VNC ports off the public internet.</strong></p>
+        <p>By default, devices in your Tailscale network can reach each other. You can limit Screen Sharing to your device and your Mac’s sharing port (usually TCP 5900). <a href="https://tailscale.com/docs/features/access-control/grants/grants-explained">Permissions add up.</a> Review broader rules and the other connections they allow before changing them.</p>
+        <p>With Tailscale on both devices, this connection doesn’t need a <a href="https://tailscale.com/docs/features/subnet-routers">subnet router</a>. If cloud servers share the network, check whether they have more access than they need to your Mac or NAS.</p>
         <p><a href="https://tailscale.com/docs/how-to/quickstart">Tailscale quickstart</a> · <a href="https://support.apple.com/guide/remote-desktop/apde0dd523e/mac">Apple’s VNC security guidance</a></p>
       </section>
       <section class="box faq" id="help-en">
         <h2>Troubleshooting</h2>
+        <details>
+          <summary>What if my Mac’s key changes or Temoto can’t send my password?</summary>
+          <p>If the key differs from the one you trusted, Temoto stops the connection. Keep the previous key until you’ve verified the computer and the reason for the change. For a work Mac, contact your administrator.</p>
+          <p>A server with only legacy VNC password authentication may be incompatible. Check Screen Sharing on the Mac. If you use an SSH tunnel, check that it reaches the destination computer. The screen may remain unencrypted even when keystrokes are protected.</p>
+        </details>
+        <details>
+          <summary>Why does Temoto ask me to verify my identity after I save a password?</summary>
+          <p>Your device needs a passcode to save passwords. Saving turns on app lock if you haven’t set a preference. To turn it off, verify your identity in Settings → Privacy &amp; Backup. Temoto remembers that choice. Using your password to unlock the Mac still requires verification each time.</p>
+        </details>
         <details>
           <summary>Will I be charged when the trial ends?</summary>
           <p>No. You can try remote control and file transfers for seven days. The full price appears before you start. There’s no automatic charge or renewal. After the trial, a one-time purchase is required to start new remote sessions and file transfers. You can still manage saved connections.</p>
@@ -267,8 +299,10 @@ main > footer,#en > header,#en > footer{width:100%}
         </details>
         <details>
           <summary>My Mac locked again. How do I use my password?</summary>
-          <p>On a Mac connection using your own account, bring up the Mac’s password field. Tap <strong>Controls → Log In</strong> if the prompt doesn’t appear or you closed it. Check the address and make sure the screen shows your own locked Mac, with the password field selected. Tap <strong>Verify &amp; Log In</strong> to authenticate on this device and send your connection password and Return.</p>
-          <p>You can try again during the same session. If Temoto can’t confirm the lock screen, cancel, check the Mac’s screen, and try again. Keep passwords out of dictation and drafts.</p>
+          <p>On a Mac connection using your own account, bring up the Mac’s password field. Tap <strong>Controls → Log In</strong> if the prompt doesn’t appear or you closed it. Check the address and make sure the screen shows your own locked Mac, with the empty password field selected. Tap <strong>Verify &amp; Log In</strong> to authenticate on this device and send your connection password and Return.</p>
+          <p>Temoto checks for the password field in the same position before and after verification. The picture alone can’t tell Temoto which field has focus. Cancel if you’re unsure.</p>
+          <p>With multiple displays, you may see <strong>Show One Display</strong> if the lock screen can’t be confirmed. This returns to the main display without reconnecting or entering a password. Otherwise, choose one display in Controls → Display.</p>
+          <p>If entry was interrupted, some characters may already be on your Mac. Check the Mac’s lock screen and clear the password field before trying again. If your password contains a tab or a line break, log in on your Mac. Temoto won’t type it. Keep passwords out of dictation and drafts.</p>
         </details>
         <details>
           <summary>How do I zoom in?</summary>
@@ -277,15 +311,17 @@ main > footer,#en > header,#en > footer{width:100%}
         <details>
           <summary>How do I click, scroll, or drag?</summary>
           <p>In Indirect mode, slide one finger on the remote picture to move the pointer. Tap to click, tap with two fingers to right-click, and slide two fingers to scroll.</p>
-          <p>Tap twice quickly to double-click. To drag, briefly hold the second tap, move your finger, then lift to drop. For longer drags, tap <strong>Grab</strong> first, lift and reposition as needed, then tap <strong>Release</strong>.</p>
+          <p>Tap twice quickly to double-click. To drag, briefly hold the second tap, move your finger, then lift to drop. On the fixed bar, you can tap <strong>Grab</strong> first, lift and reposition as needed, then tap <strong>Release</strong>.</p>
         </details>
         <details>
           <summary>How do I pin keys to the control bar?</summary>
           <p>Choose Controls → Shortcuts → Pin Keys. Pick up to two keys and tap Done. Choosing keys sends nothing to your Mac. To remove one, tap the × next to it on the same screen.</p>
         </details>
         <details>
-          <summary>How do I return to one display?</summary>
-          <p>Open Controls → Display and select a single display. Wait for the picture to change and check the pointer position before continuing. Your choices depend on the Mac.</p>
+          <summary>Why does my Mac lock when I switch displays?</summary>
+          <p>In Controls → Display, choose one display or all displays. Wait for the picture to change and check the pointer position before continuing.</p>
+          <p><strong>Test builds through 3.4</strong> may reconnect automatically when you switch displays. This can lock your Mac. Choose the display before connecting to avoid switching during a session.</p>
+          <p><strong>The next build</strong> checks whether it can switch on the current connection. If a new connection is needed, choose Cancel to keep the current view. Choosing Reconnect and Switch may lock your Mac.</p>
         </details>
         <details>
           <summary>Can I type instead of speaking?</summary>

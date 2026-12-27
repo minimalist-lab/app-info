@@ -34,7 +34,8 @@ main > footer,#en > header,#en > footer{width:100%}
     <article class="page">
       <p class="kicker">手もと　iPhone・iPad版</p>
       <h1>プライバシーポリシー</h1>
-      <p>最終更新日　<time datetime="2026-12-25">2026年12月25日</time></p>
+      <p>最終更新日　<time datetime="2026-12-27">2026年12月27日</time></p>
+      <p>公開準備中の手もと 1.0 について説明します。検証版（ビルド3.4まで）では、画面の切り替え時に自動で再接続することがあります。次の版では、切り替えに再接続が必要な場合に確認します。いずれも、操作する端末と接続先の間で画面をやり取りします。</p>
       <section>
         <h2>「手もと」が扱う情報</h2>
         <p>「手もと」は、あなたが利用を許可されたコンピュータを遠隔操作するアプリです。利用者が選んだ接続先に、直接または設定した中継先を通して接続します。開発者のサーバは経由しません。開発者はアプリ内の画面や入力内容を収集しません。アプリ内に広告や行動追跡、独自の利用状況解析はありません。</p>
@@ -42,6 +43,8 @@ main > footer,#en > header,#en > footer{width:100%}
       <section>
         <h2>接続と操作</h2>
         <p>接続先との間で認証に必要な情報、画面、ポインタやキー操作、入力した文字などをやり取りします。接続の際には接続元の表示名を伝え、WindowsなどへのRDP接続ではキーの配列を表す番号も伝えます。設定や操作に応じて音声の再生、クリップボード共有、ファイル転送も行います。ファイルを送ると、選択したファイルの内容に加え、名前、サイズ、作成日時や更新日時なども接続先に渡る場合があります。接続先での保存や記録は接続先の設定に従います。接続方式によっては画面や入力が暗号化されないため、信頼できるネットワークやVPNをお使いください。</p>
+        <p>Macに複数のディスプレイがある場合、手もとで1画面だけを表示していても、ほかの画面の映像を端末が受け取ることがあります。1画面の表示は、Mac側の共有範囲を制限する設定ではありません。</p>
+        <p>Macのロック画面を見つけるため、手もとは受け取った映像の文字と位置を端末内で確認します。判定のために映像を運営者や外部の文字認識サービスに送りません。Macのロック解除には、その都度、利用者の操作と端末での本人確認が必要です。本人確認の前後に表示を確認します。本人確認中に引き継ぐ判定結果に、画面の画像やパスワードは含めません。</p>
       </section>
       <section>
         <h2>マイクと音声認識</h2>
@@ -59,6 +62,7 @@ main > footer,#en > header,#en > footer{width:100%}
         <h2>端末内の保存と保護</h2>
         <p>画面共有のパスワードはファイル転送やSSHに自動で流用しません。クリップボードの自動共有をオンにすると、アプリを操作中に新しくコピーした内容を接続先と双方向に共有します。接続先から受け取ったコピーは、この端末内だけで使うよう指定します。他のアプリでコピーしたものを送るには手動で送信します。</p>
         <p>接続先の名前、アドレス、ユーザ名、設定、信頼したサーバの情報を端末に保存します。画面のプレビュー保存とクリップボードの自動共有は初期設定でオフです。保存を選んだパスワード、SSH秘密鍵、連携用の認証情報はこの端末のキーチェーンに保存します。アプリロックは端末の本人確認機能を使い、顔や指紋のデータは取得しません。</p>
+        <p>手もとは、初めて信頼した接続先の鍵の指紋を端末に保存し、次回以降の照合に使います。アプリロックが未設定なら、パスワードを保存したときや、更新後に保存済みのパスワードが見つかったときに、本人確認が使える端末でロックを有効にします。本人確認してオフにした選択は維持します。</p>
       </section>
       <section>
         <h2>近くの機器と外部サービス</h2>
@@ -102,7 +106,8 @@ main > footer,#en > header,#en > footer{width:100%}
       <article class="page" aria-labelledby="policy-en">
         <p class="kicker">Temoto for iPhone and iPad</p>
         <h1 id="policy-en">Privacy Policy</h1>
-        <p>Policy last updated <time datetime="2026-12-25">December 25, 2026</time></p>
+        <p>Policy last updated <time datetime="2026-12-27">December 27, 2026</time></p>
+        <p>This policy describes the upcoming Temoto 1.0. Test builds through 3.4 may reconnect automatically when switching displays. The next build asks before reconnecting for a display change. In both cases, screen contents are exchanged between your device and the computer you connect to.</p>
         <section>
           <h2>What Temoto handles</h2>
           <p>Temoto lets you remotely control computers you’re authorized to use. It connects to the computer you choose, either directly or through a relay you configure. The connection does not pass through the developer’s servers. The developer does not collect screen contents or what you type. Temoto contains no ads, behavioral tracking, or custom usage analytics.</p>
@@ -110,6 +115,8 @@ main > footer,#en > header,#en > footer{width:100%}
         <section>
           <h2>Connections and controls</h2>
           <p>Temoto exchanges authentication information, screen contents, pointer movements, keystrokes, and text with the remote computer. When connecting, it sends the display name of the connecting device. With RDP, for example when connecting to Windows, it also sends a number identifying your keyboard layout.</p>
+          <p>If the Mac has more than one display, your device may receive images from other displays even when Temoto shows only one. Selecting one display changes what you see. It does not limit what the Mac shares.</p>
+          <p>To recognize a Mac lock screen, Temoto checks text and its position in the incoming screen image on your device. It does not send the image to the developer or an external recognition service for this check. Each Mac unlock requires your action and verification on this device. Temoto checks the screen before and after verification. The check result held during verification contains no screenshot or password.</p>
           <p>Depending on your settings and actions, Temoto can also play remote audio, share the clipboard, and transfer files. A file transfer may include the file’s name, size, creation date, and modification date along with its contents. The remote computer’s settings determine what it saves or records. Some connection methods may leave screen contents and input unencrypted. Use a trusted network or VPN.</p>
         </section>
         <section>
@@ -128,6 +135,7 @@ main > footer,#en > header,#en > footer{width:100%}
           <h2>Storage and protection on your device</h2>
           <p>Temoto does not automatically reuse Screen Sharing passwords for file transfers or SSH. If you turn on automatic clipboard sharing, new copies can travel in both directions while Temoto is active. Remote copies are marked for use on this device only. Use the manual send action for content you copied in another app.</p>
           <p>Temoto stores computer names, addresses, usernames, settings, and trusted server details on your device. Saving screen previews and automatic clipboard sharing are off by default. The device keychain stores passwords you choose to save, SSH private keys, and credentials for integrations. App lock and verification for Mac login use your device’s authentication system. Temoto does not receive face or fingerprint data.</p>
+          <p>Temoto saves the trusted computer’s key fingerprint on the device to check future connections. If you have not set an app lock preference and device authentication is available, Temoto enables app lock when you save a password or an update detects one you saved earlier. It remembers an explicit choice to turn app lock off after verification.</p>
         </section>
         <section>
           <h2>Nearby devices and external services</h2>
